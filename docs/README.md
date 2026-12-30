@@ -11,6 +11,7 @@ está aquí, todavía no es una decisión del equipo.
 4. [Base de datos](04-base-de-datos.md) — dónde vive, cómo conectarse y estrategia de migraciones.
 5. [Desarrollo local](05-desarrollo-local.md) — entorno local, comandos, git y CI.
 6. [Bitácora](06-bitacora.md) — avances y decisiones por fecha.
+7. [Flujo de trabajo](07-flujo-de-trabajo.md) — cómo empezar y operar el día a día.
 
 ## Diagrama
 
