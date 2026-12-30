@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660" role="img" aria-label="Arquitectura de módulos del Consultorio Médico">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #1a202c; }
+      .subtitle { font-size: 13px; fill: #4a5568; }
+      .boxlabel { font-size: 15px; font-weight: 600; fill: #1a202c; }
+      .boxnote { font-size: 11px; fill: #4a5568; }
+      .mod { fill: #eef4ff; stroke: #2f5fb3; stroke-width: 1.5; rx: 10; }
+      .shared { fill: #fff6e5; stroke: #b7791f; stroke-width: 1.5; rx: 10; }
+      .storage { fill: #eaf7ef; stroke: #2f7d4f; stroke-width: 1.5; rx: 10; }
+      .web { fill: #f3eefe; stroke: #6b46c1; stroke-width: 1.5; rx: 10; }
+      .ext { fill: #fdf2f2; stroke: #b83232; stroke-width: 1.5; rx: 10; }
+      .conn { fill: none; stroke: #4a5568; stroke-width: 1.6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="980" height="660" fill="#ffffff"/>
+
+  <text x="32" y="42" class="title">Consultorio Médico — monolito modular</text>
+  <text x="32" y="64" class="subtitle">Un solo despliegue Spring Boot · paquetes por dominio · dependencias verificadas por Spring Modulith</text>
+
+  <!-- Conexiones (detrás de las cajas) -->
+  <path class="conn" d="M490 138 L490 178"/>
+  <path class="conn" d="M490 292 L490 338"/>
+  <path class="conn" d="M760 410 L760 470"/>
+  <path class="conn" d="M220 292 L220 338" stroke-dasharray="4 3"/>
+
+  <!-- Presentación -->
+  <rect x="250" y="88" width="480" height="50" class="web"/>
+  <text x="490" y="112" text-anchor="middle" class="boxlabel">Web / Thymeleaf</text>
+  <text x="490" y="129" text-anchor="middle" class="boxnote">controladores, plantillas, validación de formularios</text>
+
+  <!-- Módulos -->
+  <rect x="32" y="182" width="126" height="110" class="mod"/>
+  <text x="95" y="212" text-anchor="middle" class="boxlabel">usuario</text>
+  <text x="95" y="230" text-anchor="middle" class="boxnote">cuentas, roles,</text>
+  <text x="95" y="245" text-anchor="middle" class="boxnote">permisos, sesión</text>
+
+  <rect x="166" y="182" width="126" height="110" class="mod"/>
+  <text x="229" y="212" text-anchor="middle" class="boxlabel">paciente</text>
+  <text x="229" y="230" text-anchor="middle" class="boxnote">persona, expediente</text>
+  <text x="229" y="245" text-anchor="middle" class="boxnote">alergias, historia</text>
+
+  <rect x="300" y="182" width="126" height="110" class="mod"/>
+  <text x="363" y="212" text-anchor="middle" class="boxlabel">medico</text>
+  <text x="363" y="230" text-anchor="middle" class="boxnote">especialidades,</text>
+  <text x="363" y="245" text-anchor="middle" class="boxnote">servicios, horarios</text>
+
+  <rect x="434" y="182" width="126" height="110" class="mod"/>
+  <text x="497" y="212" text-anchor="middle" class="boxlabel">agenda</text>
+  <text x="497" y="230" text-anchor="middle" class="boxnote">disponibilidad,</text>
+  <text x="497" y="245" text-anchor="middle" class="boxnote">citas, estados</text>
+
+  <rect x="568" y="182" width="126" height="110" class="mod"/>
+  <text x="631" y="212" text-anchor="middle" class="boxlabel">clinica</text>
+  <text x="631" y="230" text-anchor="middle" class="boxnote">consulta, receta,</text>
+  <text x="631" y="245" text-anchor="middle" class="boxnote">diagnóstico, estudios</text>
+
+  <rect x="702" y="182" width="126" height="110" class="mod"/>
+  <text x="765" y="212" text-anchor="middle" class="boxlabel">cobro</text>
+  <text x="765" y="230" text-anchor="middle" class="boxnote">tarifas, recibos,</text>
+  <text x="765" y="245" text-anchor="middle" class="boxnote">pagos, notas</text>
+
+  <rect x="836" y="182" width="112" height="110" class="mod"/>
+  <text x="892" y="212" text-anchor="middle" class="boxlabel">notificacion</text>
+  <text x="892" y="230" text-anchor="middle" class="boxnote">recordatorios,</text>
+  <text x="892" y="245" text-anchor="middle" class="boxnote">plantillas</text>
+
+  <!-- Compartido -->
+  <rect x="32" y="342" width="916" height="66" class="shared"/>
+  <text x="490" y="368" text-anchor="middle" class="boxlabel">comun — módulo abierto (infraestructura compartida)</text>
+  <text x="490" y="387" text-anchor="middle" class="boxnote">configuración, auditoría JPA, manejo de errores, utilidades. Sin lógica de negocio.</text>
+
+  <!-- Datos -->
+  <rect x="250" y="478" width="480" height="80" class="storage"/>
+  <text x="490" y="507" text-anchor="middle" class="boxlabel">PostgreSQL 18 — base del consultorio</text>
+  <text x="490" y="526" text-anchor="middle" class="boxnote">Servidor de desarrollo · PostgreSQL local · 52 tablas · exclusiones anti-traslape</text>
+  <text x="490" y="543" text-anchor="middle" class="boxnote">acceso vía Spring Data JPA · ddl-auto=validate · migraciones Flyway desde V2</text>
+
+  <!-- Externo -->
+  <rect x="760" y="478" width="188" height="80" class="ext"/>
+  <text x="854" y="507" text-anchor="middle" class="boxlabel">Correo (externo)</text>
+  <text x="854" y="526" text-anchor="middle" class="boxnote">recordatorios por SMTP</text>
+  <text x="854" y="543" text-anchor="middle" class="boxnote">etapa 8</text>
+
+  <text x="32" y="620" class="boxnote">Regla: un módulo solo usa la interfaz pública (paquete raíz) de otro; nunca repositorios ni entidades ajenas. Lo verifica ModularityTests en CI.</text>
+  <text x="32" y="640" class="boxnote">Evolución: si crece, se pueden extraer notificacion y reportes sin tocar el núcleo.</text>
+</svg>
