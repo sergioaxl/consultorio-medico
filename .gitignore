@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Secretos / entorno local ###
+.env
+.env.*
+!.env.example
+application-local.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore

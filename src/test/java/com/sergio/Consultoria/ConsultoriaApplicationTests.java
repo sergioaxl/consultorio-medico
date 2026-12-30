@@ -1,13 +1,17 @@
 package com.sergio.Consultoria;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@SpringBootTest
+import org.junit.jupiter.api.Test;
+
+/**
+ * Smoke test sin contexto de Spring: la prueba de contexto completa necesita la
+ * base de datos y se agrega en la etapa 1 junto con el perfil de integracion.
+ */
 class ConsultoriaApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
-
+    @Test
+    void clasePrincipalDisponible() {
+        assertNotNull(ConsultoriaApplication.class);
+    }
 }
